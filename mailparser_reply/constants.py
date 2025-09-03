@@ -76,9 +76,9 @@ MAIL_LANGUAGES: Dict[str, Dict[str, str]] = {
         'sent_from': 'Sent from my|Get Outlook for',
     },
     'de': {
-        'wrote_header': r'^(?!Am.*Am\s.+?schrieb.*:)('
+        'wrote_header': [r'^(?!Am.*Am\s.+?schrieb.*:)('
                         + QUOTED_MATCH_INCLUDE
-                        + r'Am\s(?:.+?\s?)schrieb\s(?:.+?\s?.+?):)$',
+                        + r'Am\s(?:.+?\s?)schrieb\s(?:.+?\s?.+?):)$',r'^(\s*(?:> ?)*[^\s<>]+@[^\s<>]+>?\s*schrieb\s*am\s+.+?:\s*)$'],
         'from_header': r'((?:(?:^|\n|\n'
                        + QUOTED_MATCH_INCLUDE
                        + r')[* ]*(?:Von|Gesendet|An|Betreff|Datum|Cc|Organisation):[ *]*(?:\s{,2}).*){2,}(?:\n.*){,1})',
