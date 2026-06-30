@@ -81,9 +81,16 @@ MAIL_LANGUAGES: Dict[str, Dict[str, str]] = {
                         + r'Am\s(?:.+?\s?)schrieb\s(?:.+?\s?.+?):)$',
                          r'^(\s*(?:> ?)*[^\s<>]+@[^\s<>]+>?\s*schrieb\s*am\s+.+?:\s*)$'
                         ],
-        'from_header': r'((?:(?:^|\n|\n'
+        'from_header': [r'((?:(?:^|\n|\n'
                        + QUOTED_MATCH_INCLUDE
                        + r')[* ]*(?:Von|Gesendet|An|Betreff|Datum|Cc|Organisation):[ *]*(?:\s{,2}).*){2,}(?:\n.*){,1})',
+                        r'(^-+\s*(?:Ursprüngliche Nachricht|Original(?:e)? Nachricht|Original-Nachricht|Original Message)\s*-+\s*$)',
+                        r"("
+                        r"^[* ]*(?:Von|Gesendet|An|Betreff|Datum|Cc|Organisation):[ *]*.*"
+                        r"(?:\n\s*\n?[* ]*(?:Von|Gesendet|An|Betreff|Datum|Cc|Organisation):[ *]*.*){1,}"
+                        r")",],
+                        
+        
         'disclaimers': [
             r'(?:Wichtiger )?Hinweis:',
             'Achtung:',
@@ -92,6 +99,14 @@ MAIL_LANGUAGES: Dict[str, Dict[str, str]] = {
             r'Mit freundlichen Gr\u00fc\u00DFen',
             r'Mit freundlichen Gr\u00fc\u00DFen / (?:Best|Kind) regards,',
             r'(?:(?:Beste(?:n)?|Liebe|Viele) )?(?:Gr(?:\u00fc|ue)(?:\u00DF|ss)(?:e)?|Gru\u00DF|Gruss)',
+            r'Herzliche Gr\u00fc\u00DFe',
+            r'Einen sch\xf6nen Abend und beste Gr\u00fc\u00DFe',
+            r'(?:mit\s+)?(?:freundlichen?|herzlichen?|besten?|vielen?|lieben?)\s+Gr(?:ü|ue|u)(?:ß|ss)(?:e|en)?',
+            r'Mit\s+(?:bestem|besten|freundlichem|freundlichen)?\s*Gr(?:ü|ue|u)ß(?:e|en)?',
+            r'(?:Danke\s+(?:und\s+)?)?LG\s*$',
+            r'M\.?\s*f\.?\s*g\.?',
+            r'(?:Vielen\s+Dank|Danke|Besten\s+Dank|Danke\s+im\s+Voraus)\s*(?:und)?\s*(?:(?:freundliche|fruendliche|herzliche|beste|viele|liebe)\s+)?Gr(?:ü|ue|u)ß(?:e|en)?',
+
         ],
         'sent_from': 'Gesendet von',
     },
