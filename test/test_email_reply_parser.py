@@ -211,6 +211,22 @@ class EmailMessageTest(unittest.TestCase):
         self.assertIn("Kan inte se att det står något", mail.replies[1].body)
         self.assertIn("Jag har försökt få tag", mail.replies[2].body)
 
+    def test_german_schrieb_am_email(self):
+        mail = self.get_email('email_schrieb_am', parse=True, languages=['de'])
+
+        # Should be split into customer reply and quoted response
+        self.assertEqual(2, len(mail.replies))
+
+        # The latest reply (customer complaint)
+        self.assertIn("Zahlungserinnerung bezüglich der Rechnung", mail.replies[0].body)
+        self.assertNotIn("Zahlungserinnerung bezüglich der Rechnung", mail.replies[1].body)
+        self.assertIn("In diesem Fall stehen Aussage gegen Aussage", mail.replies[1].body)
+        self.assertNotIn("In diesem Fall stehen Aussage gegen Aussage", mail.replies[0].body)
+
+        # The quoted reply should have "schrieb am" in headers
+        self.assertIn("schrieb am", mail.replies[1].headers)
+        self.assertTrue(mail.replies[1].body.strip().startswith("> Sehr geehrter Herr Beispiel"))
+
     def get_email(self, name: str, parse: bool = True, languages: list = None):
         """ Return EmailMessage instance or text content """
         with open(f'test/emails/{name}.txt', encoding='utf-8') as f:
